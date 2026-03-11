@@ -1,0 +1,50 @@
+import tkinter as tk
+
+# define a new function called validNumber that requires one
+# argument: myNumber. Returns True or False
+def validNumber(myNumber):
+  myNumber = int(myNumber)
+  
+  if myNumber >= 1900 and myNumber <= 2019:
+    return True
+  else:
+    return False
+
+
+def launchPopup():
+  popup = tk.Tk()
+  answer = numberEntry.get()
+  output = "Hello there " + answer
+  if validNumber(answer) is True:
+  # Set output to be answer "is a valid number. Thanks!"
+    output = answer + " is a valid number. Thanks!"
+
+  if validNumber(answer) is False:
+  # Set output to be answer "is NOT valid number. OOPS!"
+    output = answer + " is NOT valid number. OOPS!"
+
+  tk.Label(popup, text=output).pack()
+
+
+# Write TWO tests of validNumber function. Print your arguments, expected, and actual
+
+# Test ONE
+test1 = validNumber(2007)
+print("Test 1: validNumber(2007)")
+print("Expected: True")
+print("Actual:", test1)
+
+# Test TWO
+test2 = validNumber(1608)
+print("Test 2: validNumber(1608)")
+print("Expected: False")
+print("Actual:", test2)
+
+# FINALLY, change the tk.Label below so that the text says “What year were you born?” OR whatever question you choose earlier.
+
+root = tk.Tk()
+tk.Label(root, text="What year were you born?").pack()
+numberEntry = tk.Entry(root)
+numberEntry.pack()
+tk.Button(root, text="Click Me", command=launchPopup).pack()
+tk.mainloop()
